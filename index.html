@@ -11,16 +11,16 @@
 <style>
   :root{
     color-scheme:light dark;
-    --ink:#131820; --sub:#5d6675; --faint:#8b94a3;
-    --line:#e6eaf1; --bg:#ffffff; --panel:#f7f9fc;
+    --ink:#151b24; --sub:#4e5765; --faint:#828c9c;
+    --line:#e5e9f0; --bg:#ffffff; --panel:#f6f8fc;
     --accent:#1d5b8f; --accent-2:#2a8f8f; --accent-soft:#e8f1f8;
     --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --ink:#e8ecf3; --sub:#a3adbd; --faint:#79839a;
-      --line:#252b36; --bg:#0e1219; --panel:#141a24;
-      --accent:#7fb6e6; --accent-2:#6fd3cd; --accent-soft:#16232f;
+      --ink:#e9edf4; --sub:#aab4c3; --faint:#7c8699;
+      --line:#242b36; --bg:#0e1219; --panel:#141a24;
+      --accent:#83b9e8; --accent-2:#74d6d0; --accent-soft:#16232f;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
     }
   }
@@ -28,12 +28,13 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    line-height:1.78;-webkit-font-smoothing:antialiased;position:relative}
+    font-size:17.5px; line-height:1.85; -webkit-font-smoothing:antialiased; position:relative;
+    word-break:keep-all; overflow-wrap:break-word;}
+  p, li, .lede, .lc-note, .sub, .org{word-break:keep-all; overflow-wrap:break-word;}
   .wrap{max-width:880px;margin:0 auto;padding:0 26px}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
 
-  /* 헤더 배경: 은은한 밤하늘 */
   .sky{position:absolute;inset:0 0 auto 0;height:560px;z-index:0;pointer-events:none;
     background:
       radial-gradient(1px 1px at 12% 22%, rgba(120,160,210,.55) 50%, transparent 51%),
@@ -48,82 +49,97 @@
   header{position:relative;z-index:1;padding:84px 0 52px}
   header:after{content:"";display:block;height:1px;background:var(--line);
     max-width:880px;margin:52px auto 0}
-  .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--accent-2);
+  .eyebrow{font-size:12.5px;letter-spacing:.2em;color:var(--accent-2);
     text-transform:uppercase;font-weight:700}
-  h1{font-size:clamp(34px,6vw,46px);line-height:1.2;margin:14px 0 8px;letter-spacing:-.03em}
-  h1 .hanja{font-size:19px;color:var(--faint);font-weight:500;margin-left:12px;letter-spacing:.05em}
-  .role{font-size:17px;color:var(--sub);margin:0;font-weight:500}
-  .lede{margin:24px 0 0;font-size:18.5px;max-width:60ch;color:var(--ink)}
+  h1{font-size:clamp(36px,6.4vw,50px);line-height:1.2;margin:14px 0 8px;letter-spacing:-.03em}
+  h1 .hanja{font-size:20px;color:var(--faint);font-weight:500;margin-left:12px;letter-spacing:.05em}
+  .role{font-size:18px;color:var(--sub);margin:0;font-weight:500}
+  .lede{margin:24px 0 0;font-size:20px;max-width:34em;color:var(--ink);line-height:1.8}
   .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
   .fact{background:var(--panel);border:1px solid var(--line);color:var(--sub);
-    border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+    border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 
   .links{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:30px}
   .linkcard{display:block;position:relative;background:var(--panel);border:1px solid var(--line);
-    border-radius:14px;padding:18px 44px 18px 18px;box-shadow:var(--shadow);
+    border-radius:14px;padding:18px 46px 18px 18px;box-shadow:var(--shadow);
     transition:transform .15s ease, border-color .15s ease}
   .linkcard:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none}
-  .lc-title{display:block;font-weight:700;font-size:15.5px;color:var(--ink)}
-  .lc-note{display:block;font-size:13.5px;color:var(--sub);margin-top:3px;line-height:1.6}
-  .lc-arrow{position:absolute;right:18px;top:18px;color:var(--accent);font-size:16px}
+  .lc-title{display:block;font-weight:700;font-size:16.5px;color:var(--ink)}
+  .lc-note{display:block;font-size:14.5px;color:var(--sub);margin-top:3px;line-height:1.6}
+  .lc-arrow{position:absolute;right:18px;top:19px;color:var(--accent);font-size:17px}
 
   main{position:relative;z-index:1}
-  section{padding:52px 0}
+  section{padding:56px 0}
   section.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  h2{font-size:12px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;
+  h2{font-size:12.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;
     margin:0 0 26px;font-weight:700}
-  h3{font-size:18.5px;margin:0 0 6px;letter-spacing:-.015em;line-height:1.45}
-  .prose p{margin:0 0 15px;max-width:66ch}
+  h3{font-size:19px;margin:0 0 6px;letter-spacing:-.015em;line-height:1.5}
+  .prose p{margin:0 0 16px;max-width:38em;text-align:justify;text-justify:inter-character}
   .prose p:last-child{margin-bottom:0}
 
   .pillars{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
   .pillar{background:var(--bg);border:1px solid var(--line);border-radius:14px;
-    padding:22px 20px;box-shadow:var(--shadow)}
-  .pnum{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;
+    padding:24px 22px;box-shadow:var(--shadow)}
+  .pnum{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;
     color:var(--accent-2);margin-bottom:10px}
-  .pillar h3{font-size:16px;margin-bottom:8px}
-  .pillar p{font-size:14.5px;color:var(--sub);margin:0}
+  .pillar h3{font-size:17px;margin-bottom:8px}
+  .pillar p{font-size:15.5px;color:var(--sub);margin:0}
 
-  .timeline{position:relative}
-  .item{display:grid;grid-template-columns:132px 1fr;gap:22px;padding:20px 0;
-    border-top:1px solid var(--line)}
-  .item:first-child{border-top:0;padding-top:0}
-  .when{font-size:13.5px;color:var(--faint);padding-top:4px;
-    font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  /* 접기·펼치기 항목 */
+  .timeline{border-top:1px solid var(--line)}
+  details.item{border-bottom:1px solid var(--line)}
+  details.item summary{list-style:none;cursor:pointer;display:grid;
+    grid-template-columns:132px 1fr 26px;gap:20px;align-items:baseline;
+    padding:18px 0;transition:color .15s ease}
+  details.item summary::-webkit-details-marker{display:none}
+  details.item summary:hover .sum-title{color:var(--accent)}
+  .when{font-size:14px;color:var(--faint);font-variant-numeric:tabular-nums;
+    font-weight:600;white-space:nowrap}
   .dot{display:inline-block;width:6px;height:6px;border-radius:50%;
     background:var(--accent-2);margin-right:9px;vertical-align:middle}
-  .what h3 a{color:var(--ink)}
-  .what h3 a:hover{color:var(--accent);text-decoration:none}
-  .ext{font-size:13px;color:var(--accent);margin-left:6px;vertical-align:2px}
-  .what p{font-size:15.5px;color:var(--sub);margin:6px 0 0;max-width:64ch}
-  .org{font-size:13px;color:var(--faint);margin-top:8px;font-weight:500}
+  .sum-title{font-size:18.5px;font-weight:600;letter-spacing:-.015em;line-height:1.5}
+  .chev{justify-self:end;align-self:center;width:9px;height:9px;
+    border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+    transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease}
+  details.item[open] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+  details.item .body{padding:0 0 24px 152px;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  details.item .body p{margin:0;font-size:16.5px;color:var(--sub);max-width:38em;
+    text-align:justify;text-justify:inter-character;line-height:1.85}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .org{font-size:14px;color:var(--faint);font-weight:500}
+  .golink{font-size:14px;font-weight:600}
+  .hint{margin:18px 0 0;font-size:13.5px;color:var(--faint)}
 
   .awards{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
   .award{background:var(--bg);border:1px solid var(--line);border-radius:14px;
-    padding:18px 20px;box-shadow:var(--shadow)}
-  .aw-date{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent-2)}
-  .aw-title{font-size:15.5px;font-weight:700;margin-top:6px;line-height:1.5}
-  .aw-grade{font-size:14px;color:var(--sub);margin-top:4px}
-  .aw-org{font-size:13px;color:var(--faint);margin-top:8px}
+    padding:20px 22px;box-shadow:var(--shadow)}
+  .aw-date{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--accent-2)}
+  .aw-title{font-size:16.5px;font-weight:700;margin-top:6px;line-height:1.55}
+  .aw-grade{font-size:15px;color:var(--sub);margin-top:5px}
+  .aw-org{font-size:14px;color:var(--faint);margin-top:9px}
 
   ul.plain{list-style:none;margin:0;padding:0}
-  ul.plain li{padding:14px 0;border-top:1px solid var(--line)}
+  ul.plain li{padding:15px 0;border-top:1px solid var(--line)}
   ul.plain li:first-child{border-top:0;padding-top:0}
-  .pl-title{display:block;font-size:16px;font-weight:600}
-  ul.plain .sub{display:block;color:var(--sub);font-size:14px;margin-top:3px}
+  .pl-title{display:block;font-size:17px;font-weight:600}
+  ul.plain .sub{display:block;color:var(--sub);font-size:15px;margin-top:3px}
 
-  footer{position:relative;z-index:1;padding:44px 0 80px;color:var(--faint);font-size:14px;
+  footer{position:relative;z-index:1;padding:44px 0 80px;color:var(--faint);font-size:15px;
     border-top:1px solid var(--line)}
-  footer .updated{margin-top:6px;font-size:12.5px}
+  footer .updated{margin-top:6px;font-size:13.5px}
 
   @media (max-width:720px){
+    body{font-size:17px}
     header{padding:60px 0 38px}
+    .lede{font-size:18.5px}
     .links{grid-template-columns:1fr}
     .pillars{grid-template-columns:1fr}
     .awards{grid-template-columns:1fr}
-    .item{grid-template-columns:1fr;gap:6px}
-    .when{padding-top:0}
-    section{padding:40px 0}
+    details.item summary{grid-template-columns:1fr 24px;gap:6px}
+    .when{grid-column:1/-1;margin-bottom:2px}
+    details.item .body{padding-left:0}
+    section{padding:42px 0}
   }
 </style>
 </head>
@@ -152,143 +168,234 @@
 <div class="pillar"><span class="pnum">03</span><h3>학생이 주인이 되게 합니다</h3><p>답을 먼저 주지 않습니다. 연구 목적과 여건에 관한 피드백만 단계적으로 주고 나머지는 학생이 스스로, 또 서로 도와 찾게 합니다.</p></div>
 </div></div></section>
 <section><div class="wrap"><h2>수업과 교육과정</h2><div class="timeline">
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2023 – 현재</div>
-<div class="what">
-<h3><a href="https://www.youtube.com/@mongearth" target="_blank" rel="noopener">수업 영상 채널 운영<span class="ext" aria-hidden="true">↗</span></a></h3>
-<p>대회 참가로 수업을 빠진 학생, 혼자 힘으로 따라가야 하는 학생에게 기댈 곳이 없었습니다. 고급지구과학과 행성우주과학 수업을 녹화해 공개했습니다. 지금은 학교 밖 학생들이 더 많이 봅니다.</p>
-<div class="org">AmongEarth 채널</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2026</div>
-<div class="what">
-<h3><a href="https://mongearth.github.io/bss-astronomy/" target="_blank" rel="noopener">생성형 AI로 만드는 천문 시뮬레이션 수업<span class="ext" aria-hidden="true">↗</span></a></h3>
-<p>우주 단원은 시공간 규모가 커서 직접 관찰하기 어렵습니다. 학생이 물리 법칙을 코드로 구현해 보면 그 한계를 넘을 수 있다고 보았습니다. 고급지구과학 수강생 92명이 각자 구현할 천문 현상을 정하고, 사용자가 변인을 조작하는 상호작용형 가상 실험을 직접 제작했습니다. 92종 전부를 웹에 공개해 누구나 실행하고 개발 동기와 과학적 원리, 한계까지 읽을 수 있게 했습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2024 – 2026</div>
-<div class="what">
-<h3>싱가포르 School of Science and Technology 수업 교류</h3>
-<p>방문단을 대상으로 지구과학 수업을 공개하고 현지 교사와 협력 수업을 진행했습니다. 교사교류프로그램으로 싱가포르를 방문했고, Teach Summit에 초청받아 AI 활용 공동수업을 진행했습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2025</div>
-<div class="what">
-<h3>2022 개정 신설과목 행성우주과학 자료 개발</h3>
-<p>시중에 참고자료가 없는 신설 과목이라 11개 단원 전체의 강의자료와 탐구활동 자료를 직접 만들어 수업에 적용했습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2024</div>
-<div class="what">
-<h3>생태환경교육 연구학교 수업 실천과 공개수업</h3>
-<p>연구학교의 취지를 지구과학 수업으로 옮기는 일을 맡았습니다. 학생들이 탄소중립 실천 프로그램을 직접 기획해 운영하되, 흥미로 흐르지 않도록 선행 연구와 과학적 근거를 찾아 실제 감축량을 계산해 산출하게 했습니다. 시 관내 교원 대상 공개수업과 협의회에서 운영 사례와 평가 고민을 함께 나눴습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2024</div>
-<div class="what">
-<h3>중등 AI·디지털 교수학습 및 평가체제 모델 개발</h3>
-<p>교육청 연구용역에 현장 교사로 참여해 공학적 설계 모형에 기반한 교수학습 모형틀과 차시별 지도안을 개발했습니다. 모형개발보고서 2종과 수업평가개발보고서 1종을 함께 집필했습니다.</p>
-<div class="org">부산광역시교육청 · 부산대학교 산학협력단</div>
-</div></article>
-</div></div></section>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2023 – 현재</span>
+<span class="sum-title">수업 영상 채널 운영</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>질병뿐 아니라 대회 참가 같은 공식적인 이유로 수업을 듣지 못하는 학생이 생길 때마다 마음이 걸렸습니다. 고급지구과학처럼 참고서도 강의도 없는 전문교과는 결손을 메울 방법이 마땅치 않아, 사교육에 기대거나 홀로 어려움을 겪는 학생을 여러 차례 보았습니다. 그래서 제 수업을 직접 녹화해 공개하기 시작했습니다. 2022 개정 교육과정으로 행성우주과학이 신설된 뒤에는 교과서 말고는 참고할 자료가 없어 이 과목도 영상으로 남겼습니다. 학교와 지역, 사교육 접근성에 따라 갈릴 학습 기회를 교사가 만든 자료로 조금이나마 메울 수 있다고 보았고, 새 과목을 맡을 때마다 같은 방식으로 자료를 남기려 합니다.</p>
+<div class="meta"><span class="org">AmongEarth 채널</span><a class="golink" href="https://www.youtube.com/@mongearth" target="_blank" rel="noopener">바로 가기 <span aria-hidden="true">↗</span></a></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2026</span>
+<span class="sum-title">생성형 AI로 만드는 천문 시뮬레이션 수업</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>우주 단원은 시공간 규모가 커서 직접 관찰하기 어렵습니다. 학생이 물리 법칙을 코드로 구현해 보면 그 한계를 넘을 수 있다고 보았습니다. 2026학년도 고급지구과학 92명에게 각자 구현하고 싶은 천문 현상을 정하게 하고, 생성형 AI와 프로그래밍으로 사용자가 변인을 조작하는 상호작용형 가상 실험을 만들게 했습니다. 단순한 애니메이션이 아니라 핵심 변인을 직접 다룰 수 있어야 한다는 기준을 두었습니다. AI를 수업과 평가에 어떻게 쓸 것인가가 과제로 떠오른 시점에, 논의로 남기지 않고 정규 수업에서 실행하고 결과를 공개했습니다. 92개 작품은 모두 웹에 올려 누구나 실행해 보고 개발 동기와 과학적 원리, 한계까지 읽을 수 있게 했습니다.</p>
+<div class="meta"><span class="org">부산과학고등학교</span><a class="golink" href="https://mongearth.github.io/bss-astronomy/" target="_blank" rel="noopener">바로 가기 <span aria-hidden="true">↗</span></a></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2024 – 2026</span>
+<span class="sum-title">싱가포르 School of Science and Technology 수업 교류</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>싱가포르 School of Science and Technology 방문단을 대상으로 지구과학 수업을 공개하고 현지 교사와 협력 수업을 진행했습니다. 고2 고급지구과학에서는 현지 교사와 함께 영어로 수업을 운영했고, 고3 일반지구과학에서는 학생들이 영어로 연구 결과를 발표하게 했습니다. 이후 교사교류프로그램으로 싱가포르를 방문했고, Teach Summit에 초청받아 AI 활용 공동수업을 진행했습니다. 다른 나라 교실에서 같은 내용을 어떻게 다루는지 보는 일은 제 수업을 다시 보게 했습니다.</p>
+<div class="meta"><span class="org">부산과학고등학교 · 싱가포르 SST</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2025</span>
+<span class="sum-title">2022 개정 신설과목 행성우주과학 자료 개발</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>2022 개정 교육과정으로 신설된 진로 선택 과목이라 시중에 참고자료가 없었습니다. 1학년 2학기에 이 과목을 준비하면서 11개 단원 전체의 강의자료와 탐구활동 자료를 직접 개발해 수업에 적용했습니다. 우주 탐사와 행성계, 태양과 별의 관측, 은하와 우주까지 성취기준을 따라가며 자료를 만들었고, 일부는 영상으로도 남겨 공개했습니다.</p>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2024</span>
+<span class="sum-title">생태환경교육 연구학교 수업 실천과 공개수업</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>2024년 학교가 생태환경교육 연구학교를 운영할 때 연구학교의 취지를 지구과학 수업으로 옮기는 일을 맡았습니다. 3학년 일반지구과학에서 일상생활 속 탄소중립 실천방안 프로젝트를 설계해, 학생들이 실천 프로그램을 직접 기획하고 여러 학교 구성원이 함께 참여하도록 운영하게 했습니다. 가장 고민한 것은 이 활동이 흥미 중심으로 흐르지 않게 하는 일이었습니다. 그래서 선행 연구와 과학적 근거를 찾아 자신들의 활동이 실제로 얼마만큼의 탄소를 줄였는지 계산해 산출하도록 요구했습니다. 시 관내 교원 대상 공개수업과 협의회에서는 성과를 보여주기보다 실제로 운영한 활동 사례와 이런 활동을 어떻게 평가할 것인가라는 고민을 나누었습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청 · 부산과학고등학교</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2024</span>
+<span class="sum-title">중등 AI·디지털 교수학습 및 평가체제 모델 개발</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>디지털 리터러시와 AI 활용 역량을 어떤 수업으로 길러낼 것인가는 오래 붙든 물음이었습니다. 2024년 부산시교육청 학술연구용역인 중등 AI 디지털 기반 교수학습 및 평가체제 모델 개발에 교과연구자로 참여했습니다. 공학적 설계 모형에 기반한 교수학습 및 평가체제 모형틀을 만들고, 성취기준을 실제 차시로 풀어낸 지도안을 개발했습니다. 세 차례 내부 세미나에서 중학교와 고등학교 교사들이 각자 개발한 모형을 서로 검토하며 다듬었습니다. 결과는 모형개발보고서 두 종과 수업 및 평가 자료 개발보고서로 정리되어 발간되었고 최종 보고회에서 과정과 결과를 공유했습니다. 제 교실을 넘어 지역의 다른 교사들이 가져다 쓸 수 있는 형태로 남기고자 했습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청 · 부산대학교 산학협력단</span></div>
+</div>
+</details>
+</div>
+<p class="hint">제목을 누르면 자세한 내용이 열립니다.</p>
+</div></section>
 <section><div class="wrap"><h2>연구와 전문가 활동</h2><div class="timeline">
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2026</div>
-<div class="what">
-<h3>과학과 평가 타당성 연구</h3>
-<p>학생의 성취를 평가하는 문항이 재려는 것을 제대로 재고 있는지가 오래 마음에 걸렸습니다. 그 의문을 연구로 옮겨 전국 단위 과학 탐구 영역 기출 문항을 분석했고, 한국과학교육학회 제89차 동계학술대회에서 구두 발표해 우수논문발표상을 받았습니다. 현재 박사논문으로 잇고 있습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</div>
-<div class="what">
-<h3>예비교사 수업전문성 지원</h3>
-<p>사범대 교육과정 개발 자문, 임용 2차 초청특강, 수업실연대회 심사, 지구과학교육론 출강, 교육실습 자문을 맡아 왔습니다. 곧 교단에 설 이들의 수업을 함께 보는 일은 제 수업을 다시 보는 일이기도 했습니다.</p>
-<div class="org">부산대학교 사범대학</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2026</div>
-<div class="what">
-<h3>인공지능 활용 선도교사</h3>
-<p>교육부와 한국교육학술정보원이 운영하는 인공지능 활용 선도교사 연수를 이수하고 AI 활용 교육 콘퍼런스에 참여했습니다. 수업에서 이미 해 온 일을 다시 점검하고 다음 실천을 설계하는 자리였습니다.</p>
-<div class="org">교육부 · 한국교육학술정보원</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2024 – 2025</div>
-<div class="what">
-<h3>2022 개정 통합과학 선도교원 연수 이수 및 직무연수 강사</h3>
-<p>교육부 선도교원 연수를 이수한 뒤 시교육청 위촉 강사로 나섰습니다. 5종 교과서의 지구과학 탐구활동을 성취기준별로 대조 분석해 지역 과학교사 193명에게 전하고 실험을 직접 시연했습니다.</p>
-<div class="org">교육부 · 부산광역시교육청</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2025</div>
-<div class="what">
-<h3>2022 개정 교육과정 과학교구 기준 개정 위원</h3>
-<p>위원 4인 중 지구과학 교과를 맡아 지구시스템과학, 행성우주과학, 고급 지구과학 등 5개 과목의 탐구활동을 전수 분석하고 교구기준 개정안과 신구 대조표를 제출했습니다. 지역 학교의 실험 여건과 직접 이어지는 일이었습니다.</p>
-<div class="org">부산광역시교육청</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2022, 2025</div>
-<div class="what">
-<h3>NASE 국제 천문 교사 워크숍 강사</h3>
-<p>국제천문연맹 산하 NASE 워크숍에 두 차례 강사로 참여해 일식과 월식, 흑점과 태양 스펙트럼을 주제로 강의했습니다.</p>
-<div class="org">한국천문학회 · NASE</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2023</div>
-<div class="what">
-<h3>해양환경교육사 3급 교재 집필</h3>
-<p>집필진 10인 중 1인으로 지구환경 영역 지구계 이해 과목의 암석권, 대기권, 수권, 생물권 8시간 분량을 집필했습니다.</p>
-<div class="org">해양환경공단 해양환경교육원</div>
-</div></article>
-</div></div></section>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2026</span>
+<span class="sum-title">과학과 평가 타당성 연구</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>평가가 흔들리면 수업도 흔들립니다. 과학탐구 영역의 복합선다형 문항은 보기 세 개 가운데 옳은 것을 고르지만 답지는 다섯 가지 조합뿐이라, 특정 조합에서는 한 보기의 참거짓만 알면 나머지와 무관하게 정답이 정해지는 구조적 한계를 갖습니다. 이 한계가 특정 번호로 정답이 쏠리는 결과를 낳으리라 보고 통합과학과 지구과학Ⅰ·Ⅱ 기출 2,215문항의 정답 분포를 분석했습니다. 세 과목 모두에서 통계적으로 유의미한 편향이 확인되었고, 내용을 몰라도 패턴만 적용하면 점수가 오르는 현상까지 나타났습니다. 요령이 실력을 앞지르는 평가는 정직하게 공부한 학생에게 불이익을 줍니다. 이 연구로 우수논문발표상을 받았고 다중진위형 도입을 제안했으며, 박사학위 논문으로 이어가고 있습니다.</p>
+<div class="meta"><span class="org">한국과학교육학회</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</span>
+<span class="sum-title">예비교사 수업전문성 지원</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>곧 교단에 설 사람들의 수업을 함께 보는 일은 제 수업을 다시 보는 일이기도 했습니다. 사범대 임용 2차 초청특강, 어울림 수업실연대회 심사, 소나기학교 수업지도안 자문, 지구과학교육론 출강, 교육실습 자문을 맡아 왔습니다. 지구과학교육과 펜토미노 교육과정 개발 자문위원과 사범대 SPB 교육과정 자문실무위원으로도 참여해 현장 교사의 시각을 전했습니다.</p>
+<div class="meta"><span class="org">부산대학교 사범대학</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2026</span>
+<span class="sum-title">인공지능 활용 선도교사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>교육부와 한국교육학술정보원이 운영하는 인공지능 활용 선도교사 연수 대상자로 선발되어 원격과 집합 본연수를 이수하고 AI 활용 교육 콘퍼런스에 참여했습니다. 이미 수업에서 해 온 일을 교원 AI 디지털 교육 역량 체계에 비추어 점검하고, 다음 실천을 설계하는 자리였습니다. 천문 시뮬레이션 수업 사례를 후속 연수에서 나누려 합니다.</p>
+<div class="meta"><span class="org">교육부 · 한국교육학술정보원</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2024 – 2025</span>
+<span class="sum-title">2022 개정 통합과학 선도교원 연수 이수 및 직무연수 강사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>2024년 교육부 고교 통합과학 선도교원 연수에서 2022 개정 교육과정의 성취기준을 개발한 분들과 교과서 집필진에게 무엇이 왜 바뀌었는지 직접 들었습니다. 이후 부산 지역 과학교사를 대상으로 1차 137명, 2차 56명에게 연수를 진행했습니다. 사전 협의회에서 여러 선생님들과 어떻게 해야 더 내실 있는 연수가 될지 나눈 과정이 설계에 도움이 되었습니다. 2015 개정과 2022 개정 통합과학을 비교하고, 지구과학 영역의 필수 탐구활동을 성취기준별로 정리한 뒤 5종 교과서 전체를 대조 분석해 전달했습니다. 수업 사례를 공유할 수 없는 시점이었기에 성취기준과 연결된 실험을 전부 직접 시연했고, 이후 실험 장치 구입처와 자료 요청에 모두 응했습니다.</p>
+<div class="meta"><span class="org">교육부 · 부산광역시교육청</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2025</span>
+<span class="sum-title">2022 개정 교육과정 과학교구 기준 개정 위원</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>2022 개정 교육과정이 도입되면서 과목과 탐구활동은 바뀌었는데, 학교가 갖춰야 할 과학교구 기준은 이전 것에 머물러 있었습니다. 기준이 현실을 따라가지 못하면 새 교육과정의 탐구활동은 종이 위에만 남습니다. 부산시교육청 과학교구 기준 개정 업무협의회 위원으로 참여해 지구시스템과학, 행성우주과학, 고급 지구과학 등 다섯 과목의 탐구활동을 단원별로 전수 분석하고, 각 활동에 실제로 필요한 교구와 기자재를 도출했습니다. 이를 바탕으로 교구기준 개정안과 신구 대조표, 검토 의견서를 작성해 제출했고 세 차례 협의회에서 다른 학교급 위원들과 조정을 거쳐 최종안을 확정했습니다. 제 교실이 아니라 지역의 과학 수업 조건을 바꾸는 일이라 여기며 참여했습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2022, 2025</span>
+<span class="sum-title">NASE 국제 천문 교사 워크숍 강사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>국제천문연맹 산하 NASE 워크숍에 두 차례 강사로 참여했습니다. 2022년에는 일식과 월식을, 2025년에는 흑점과 태양 스펙트럼을 주제로 강의했습니다. 두 해 모두 한국과학영재학교에서 열렸고, 참가 교사들과 간단한 재료로 천문 현상을 직접 만들어 보는 활동을 함께했습니다.</p>
+<div class="meta"><span class="org">한국천문학회 · NASE</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2023</span>
+<span class="sum-title">해양환경교육사 3급 교재 집필</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>집필진 10인 중 1인으로 지구환경 영역 지구계 이해 과목을 맡아 암석권, 대기권, 수권, 생물권 8시간 분량을 집필하고 내부 검토에 참여했습니다. 학교 밖 성인 학습자를 대상으로 지구계를 설명하는 일은 교실에서 쓰던 말을 다시 고르게 했습니다.</p>
+<div class="meta"><span class="org">해양환경공단 해양환경교육원</span></div>
+</div>
+</details>
+</div>
+<p class="hint">제목을 누르면 자세한 내용이 열립니다.</p>
+</div></section>
 <section><div class="wrap"><h2>학생 탐구 지도</h2><div class="timeline">
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2025 – 2026</div>
-<div class="what">
-<h3>과학영재 창의연구 연구책임 지도교사</h3>
-<p>연구 경험이 가장 많이 쌓였는데도 나갈 자리가 없던 3학년을 위해 국가 규모 연구에 도전할 길을 열었습니다. 주제 선정부터 연구 수행과 결과 발표까지 함께했습니다.</p>
-<div class="org">한국과학창의재단</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</div>
-<div class="what">
-<h3>부산과학전람회 6년 연속 지도</h3>
-<p>제58회부터 제63회까지 한 해도 거르지 않고 학생 연구팀을 지도해 특상 2회, 우수 2회, 장려 2회를 수상했습니다. 매년 주제와 학생이 달랐지만 학생이 직접 얻은 자료로만 논의한다는 원칙은 지켰습니다. 그 경험은 제59회와 제61회 출품자 연수에서 다른 학교 지도교사와 학생들에게 전했습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</div>
-<div class="what">
-<h3>동아리 지도와 오픈랩 과학체험 운영</h3>
-<p>지구과학 심화교과동아리를 해마다 지도했고, 관내 학생과 학부모, 시민에게 개방하는 오픈랩에서 학생들이 직접 체험 프로그램을 운영하도록 했습니다. 남에게 설명해 본 학생은 다르게 자랍니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2026</div>
-<div class="what">
-<h3>중학교 영재교육대상자 상상실현 캠프 강사</h3>
-<p>해양을 주제로 한 AI 창의융합 부트캠프에서 교사 두 사람이 한 분반을 맡았습니다. 중학교 2학년 영재교육대상자 22명과 해양 자원과 자율운항을 주제로 AI 융합 프로젝트를 20시간 함께했고, 지도한 팀이 대상을 받았습니다. 해양 AI 디바이스 설계 프로젝트 교안을 직접 만들었습니다.</p>
-<div class="org">부산광역시교육청영재교육진흥원 · 부경대학교</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2024 – 2025</div>
-<div class="what">
-<h3>미래인재 프론티어 리더 양성 캠프 강사</h3>
-<p>부산 지역 고등학생 대상 캠프에서 지구과학 강사로 담당 분반의 탐구 프로그램을 운영했습니다.</p>
-<div class="org">부산광역시영재교육진흥원</div>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2023 – 2025</div>
-<div class="what">
-<h3>대외 탐구 활동 지도</h3>
-<p>학생이 학교 밖에서도 자기 연구를 설명할 자리를 만들려 했습니다. 한국지구과학회 학술발표회 고교 포스터 부문, 부산미래과학자상 논문상 부문, 과학축전과 창의융합한마당 학생 부스 운영을 지도했습니다. 심사자와 관람객 앞에서 자기 탐구를 설명해 본 경험은 교실 안에서만 얻기 어렵습니다.</p>
-</div></article>
-<article class="item">
-<div class="when"><span class="dot" aria-hidden="true"></span>2021, 2023</div>
-<div class="what">
-<h3>전국과학전람회 학생작품 지도논문 연구대회</h3>
-<p>지구 및 환경 부문에서 학생 연구팀을 지도했고, 그 지도 과정을 기록하고 분석한 지도논문으로 특상 1등급과 장려 3등급을 받았습니다. 같은 해 지도노력단체상도 함께 받았습니다.</p>
-<div class="org">과학기술정보통신부 · 국립중앙과학관</div>
-</div></article>
-</div></div></section>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2025 – 2026</span>
+<span class="sum-title">과학영재 창의연구 연구책임 지도교사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>2021년부터 교육청 과학고 내실화 사업으로 1, 2학년 학생들과 연구를 이어왔지만 두 가지가 늘 아쉬웠습니다. 활동이 교내에 머문다는 점, 그리고 연구 경험이 가장 쌓인 3학년이 좋은 아이디어를 품고도 참여할 자리가 없다는 점이었습니다. 그래서 2025년에는 연구 의지가 있는 3학년 학생들을 모아 천문학을 주제로 한국과학창의재단 과학영재 창의연구에 도전했습니다. 전국 867개 팀이 신청해 500개 팀이 선정되는 과정을 통과했고, 사업비를 지원받아 연구를 수행하고 출품까지 마쳤습니다. 2026년에는 2, 3학년 학생들과 Hα 파장에서의 은하 관측 연구를 이어가고 있습니다. 교내에서 끝나던 연구가 전국 무대로 이어질 수 있다는 것을 학생들이 스스로 확인한 과정이었습니다.</p>
+<div class="meta"><span class="org">한국과학창의재단</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</span>
+<span class="sum-title">부산과학전람회 6년 연속 지도</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>제58회부터 제63회까지 한 해도 거르지 않고 학생 연구팀을 지도해 특상 2회, 우수 2회, 장려 2회를 수상했습니다. 매년 주제와 학생이 달랐지만 학생이 직접 얻은 자료로만 논의한다는 원칙은 지켰습니다. 가장 기억에 남는 팀은 올해 학생들입니다. 제한된 기간에 관측 일정을 빠듯하게 잡은 탓에 원하는 결과에 이르지 못했지만, 실제 연구도 대부분 제한된 자원과 시간 안에서 이루어짐을 기억하고 이 경험을 다음 도약의 발판으로 삼자고 격려했습니다. 이 경험은 학교 밖으로도 이어져 제59회와 제61회 출품자 연수에서 중등 지도 사례와 지도논문 작성 방법을 다른 학교 지도교사와 학생들에게 전했습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청 · 부산시교육청창의융합교육원</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2025 – 2026</span>
+<span class="sum-title">미래인재 프론티어 리더 양성 캠프 강사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>부산 지역 고등학교 영재학급 학생을 대상으로 하는 캠프에 강사로 참여했습니다. 2025년에는 공공데이터를 생성형 AI로 분석하고 시각화해 사회 문제 해결 방안을 제안하는 프로젝트를, 2026년에는 해양도시 부산을 주제로 바이브코딩 기반 앱을 개발하는 프로젝트를 담당 분반에서 지도했습니다. 코딩 경험이 많지 않은 학생도 자기 아이디어를 실제로 작동하는 결과물로 만들어 내는 과정을 곁에서 도왔습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청 · 부산광역시교육청영재교육진흥원</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2021 – 2026</span>
+<span class="sum-title">동아리 지도와 오픈랩 과학체험 운영</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>심화교과동아리 퀘이사와 ESMG를 해마다 단독 또는 공동으로 지도했습니다. 관내 학생과 학부모, 시민에게 학교를 개방하는 오픈랩에서는 지구과학 체험 프로그램을 개발하고, 학생들이 직접 부스를 운영하며 찾아온 사람들에게 설명하도록 했습니다. 남에게 설명해 본 학생은 다르게 자랍니다.</p>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2026</span>
+<span class="sum-title">중학교 영재교육대상자 상상실현 캠프 강사</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>해양을 주제로 한 AI 창의융합 부트캠프에서 교사 두 사람이 한 분반을 맡았습니다. 중학교 2학년 영재교육대상자 92명 가운데 22명과 함께 해양 자원의 이용, 자율운항 선박과 북극 항로를 주제로 AI 융합 프로젝트를 20시간 진행했습니다. 해양 AI 디바이스 설계 프로젝트 교안을 직접 만들었고, 학생들이 문제를 정의하고 데이터를 다루어 해결책을 제안하는 전 과정을 지도했습니다. 지도한 팀이 대상을 받았습니다.</p>
+<div class="meta"><span class="org">부산광역시교육청영재교육진흥원 · 부경대학교</span></div>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2021 – 2025</span>
+<span class="sum-title">대외 탐구 활동 지도</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>학생이 학교 밖에서도 자기 연구를 설명할 자리를 만들려 했습니다. 한국지구과학회 학술발표회 고교 포스터 부문에서 장려상 두 건과 발표 부문 우수상 한 건을, 부산미래과학자상 고등학생 논문상 부문에서 우수 입상을 지도했습니다. 부산과학축전 학교편 과학 체험하기 부스와 창의융합한마당 학생 부스 운영도 함께 지도했습니다. 심사자와 관람객 앞에서 자기 탐구를 설명해 본 경험은 교실 안에서만 얻기 어렵습니다.</p>
+</div>
+</details>
+<details class="item">
+<summary>
+<span class="when"><span class="dot" aria-hidden="true"></span>2021, 2023</span>
+<span class="sum-title">전국과학전람회 학생작품 지도논문 연구대회</span>
+<span class="chev" aria-hidden="true"></span>
+</summary>
+<div class="body">
+<p>학생이 스스로 세운 질문을 자료로 검증해 내는 경험이 과학교육의 본령이라고 생각합니다. 제67회 전국과학전람회에서는 빛공해가 생태계에 미치는 영향을 다룬 연구를 지도했습니다. 학생들은 수업에서 배운 편광필름의 성질과 아두이노를 결합해 빛공해 감쇄장치를 직접 제작했습니다. 마음 같아서는 가설과 탐구 설계의 미흡한 점을 모두 짚어주고 싶었지만, 연구 목적과 여건에 관한 피드백만 단계적으로 주면서 학생들이 주도적으로 탐색하고 협력해 답을 찾도록 조력했습니다. 그 지도 과정을 기록하고 분석한 지도논문으로 특상 1등급을 받아 부총리 겸 교육부장관 표창을 수여받았고, 제69회에서는 대기소광을 주제로 한 학생팀을 지도해 장려 3등급을 받았습니다.</p>
+<div class="meta"><span class="org">과학기술정보통신부 · 국립중앙과학관</span></div>
+</div>
+</details>
+</div>
+<p class="hint">제목을 누르면 자세한 내용이 열립니다.</p>
+</div></section>
 <section class="alt"><div class="wrap"><h2>수상</h2><div class="awards">
 <div class="award">
 <div class="aw-date">2026년 4월</div>
@@ -339,12 +446,13 @@
 </ul>
 <h2 style="margin-top:40px">학력</h2><ul class="plain">
 <li><span class="pl-title">부산대학교 대학원 과학교육학과 지구과학교육전공 박사과정</span><span class="sub">2025년 9월 – 재학 중 · 연구 주제 과학과 평가 타당성</span></li>
+<li><span class="pl-title">부산대학교 일반대학원 지구과학과 지구과학교육전공 석사</span><span class="sub">2021년 2월 졸업</span></li>
 </ul>
 </div></section>
 </main>
 <footer><div class="wrap">
 <p>연수 강사, 자문, 공동 연구 문의는 재직 학교를 통해 연락해 주십시오.</p>
-<p class="updated">최종 갱신 2026년 8월</p>
+<p class="updated">최종 갱신 2026년 9월</p>
 </div></footer>
 </body>
 </html>
