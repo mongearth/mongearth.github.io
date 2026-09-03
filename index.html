@@ -127,7 +127,10 @@
 
   footer{position:relative;z-index:1;padding:44px 0 80px;color:var(--faint);font-size:15px;
     border-top:1px solid var(--line)}
-  footer .updated{margin-top:6px;font-size:13.5px}
+  footer .foot-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+  footer .foot-links a{font-weight:600}
+  footer .sep{color:var(--line)}
+  footer .updated{margin-top:14px;font-size:13.5px}
 
   @media (max-width:720px){
     body{font-size:17px}
@@ -452,6 +455,7 @@
 </main>
 <footer><div class="wrap">
 <p>연수 강사, 자문, 공동 연구 문의는 재직 학교를 통해 연락해 주십시오.</p>
+<p class="foot-links"><a href="https://www.linkedin.com/in/mongearth" target="_blank" rel="noopener">LinkedIn</a><span class="sep" aria-hidden="true">·</span><a href="https://mongearth.github.io/bss-astronomy/" target="_blank" rel="noopener">천문 시뮬레이션 아카이브</a><span class="sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@mongearth" target="_blank" rel="noopener">AmongEarth</a></p>
 <p class="updated">최종 갱신 2026년 9월</p>
 </div></footer>
 </body>
